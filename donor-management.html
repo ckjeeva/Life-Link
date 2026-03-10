@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink | Donor Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:18px 60px;
+background:#020617;
+}
+
+.logo{
+font-size:24px;
+color:#ff4d4d;
+font-weight:600;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1200px;
+margin:40px auto;
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+button{
+padding:8px 14px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.add{
+background:#ff4d4d;
+color:white;
+}
+
+.export{
+background:#22c55e;
+color:white;
+}
+
+/* FILTER */
+
+.filters{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.filters input,
+.filters select{
+padding:10px;
+border:none;
+border-radius:5px;
+background:#0f172a;
+color:white;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+th{
+background:#ff4d4d;
+}
+
+tr:hover{
+background:#111827;
+}
+
+/* ACTION BUTTONS */
+
+.edit{
+background:#3498db;
+color:white;
+}
+
+.delete{
+background:#e74c3c;
+color:white;
+}
+
+.call{
+background:#22c55e;
+color:white;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+}
+
+/* PAGINATION */
+
+.pagination{
+margin-top:20px;
+text-align:center;
+}
+
+.pagination button{
+margin:5px;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:400px;
+}
+
+.modal-content input{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+border:none;
+border-radius:5px;
+background:#0f172a;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">LifeLink Admin</div>
+<a href="admin.html">⬅ Dashboard</a>
+</nav>
+
+<div class="container">
+
+<div class="header">
+<h2>Donor Management</h2>
+<div>
+<button class="add" onclick="openModal()">Add Donor</button>
+<button class="export" onclick="exportExcel()">Export Excel</button>
+</div>
+</div>
+
+<div class="filters">
+
+<input type="text" id="search" placeholder="Search donor..." onkeyup="displayDonors()">
+
+<select id="bloodFilter" onchange="displayDonors()">
+<option value="">All Groups</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Blood</th>
+<th>City</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="donorTable"></tbody>
+
+</table>
+
+<div class="pagination" id="pagination"></div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="donorModal">
+
+<div class="modal-content">
+
+<h3>Add / Edit Donor</h3>
+
+<input id="name" placeholder="Name">
+<input id="blood" placeholder="Blood Group">
+<input id="city" placeholder="City">
+<input id="phone" placeholder="Phone">
+
+<button class="add" onclick="saveDonor()">Save</button>
+
+</div>
+</div>
+
+<script>
+
+let donors = JSON.parse(localStorage.getItem("donors")) || [
+
+{name:"Rahul Sharma", blood:"A+", city:"Bangalore", phone:"9876543211"},
+{name:"ShivKumar", blood:"A+", city:"Mysore", phone:"9876543212"},
+{name:"Pandya", blood:"A+", city:"Mandya", phone:"9876543213"},
+{name:"Ankit Verma", blood:"A+", city:"Tumkur", phone:"9876543214"},
+{name:"Sumanth", blood:"A+", city:"Bangalore", phone:"9876543215"},
+
+{name:"Bhavani", blood:"A-", city:"Mysore", phone:"9876543221"},
+{name:"Sanjeev", blood:"A-", city:"Mandya", phone:"9876543222"},
+{name:"Gokul", blood:"A-", city:"Tumkur", phone:"9876543223"},
+{name:"Vikash", blood:"A-", city:"Bangalore", phone:"9876543224"},
+{name:"Yashwanth", blood:"A-", city:"Mysore", phone:"9876543225"},
+{name:"VidyaShree", blood:"A-", city:"Mandya", phone:"9876543226"},
+{name:"Bhuvana", blood:"A-", city:"Tumkur", phone:"9876543227"},
+{name:"Akash", blood:"A-", city:"Bangalore", phone:"9876543228"},
+
+{name:"Ravi Kumar", blood:"B+", city:"Mandya", phone:"9876543231"},
+{name:"Rajiv", blood:"B+", city:"Mysore", phone:"9876543232"},
+{name:"Jeevan C N", blood:"B+", city:"Bangalore", phone:"9591638515"},
+{name:"BinduShree", blood:"B+", city:"Tumkur", phone:"9876543234"},
+{name:"Deepika C S", blood:"B+", city:"Mandya", phone:"9876543235"},
+{name:"Jayasurya", blood:"B+", city:"Mysore", phone:"9876543236"},
+{name:"Pavan", blood:"B+", city:"Bangalore", phone:"9876543237"},
+
+{name:"Bhuvan", blood:"B-", city:"Mandya", phone:"9876543241"},
+{name:"GuruKiran", blood:"B-", city:"Mysore", phone:"9876543242"},
+{name:"Ullash", blood:"B-", city:"Tumkur", phone:"9876543243"},
+{name:"Rahul", blood:"B-", city:"Bangalore", phone:"9876543244"},
+{name:"Yash", blood:"B-", city:"Mandya", phone:"9876543245"},
+{name:"Radhika", blood:"B-", city:"Mysore", phone:"9876543246"},
+{name:"Bhoomika", blood:"B-", city:"Tumkur", phone:"9876543247"},
+
+{name:"Harshavardan", blood:"AB+", city:"Bangalore", phone:"9876543251"},
+{name:"Harshitha", blood:"AB+", city:"Mandya", phone:"9876543252"},
+{name:"Ramya", blood:"AB+", city:"Mysore", phone:"9876543253"},
+{name:"Basavaraju", blood:"AB+", city:"Tumkur", phone:"9876543254"},
+{name:"Chikkaraju", blood:"AB+", city:"Mandya", phone:"9876543255"},
+{name:"Lokesh", blood:"AB+", city:"Bangalore", phone:"9876543256"},
+
+{name:"Prema", blood:"AB-", city:"Mysore", phone:"9876543261"},
+{name:"Nagaraju", blood:"AB-", city:"Mandya", phone:"9876543262"},
+{name:"Ranjitha", blood:"AB-", city:"Tumkur", phone:"9876543263"},
+{name:"Dhanush", blood:"AB-", city:"Bangalore", phone:"9876543264"},
+{name:"Vinay", blood:"AB-", city:"Mandya", phone:"9876543265"},
+{name:"Harshith", blood:"AB-", city:"Mysore", phone:"9876543266"},
+
+{name:"Sumanth S", blood:"O+", city:"Bangalore", phone:"9876543271"},
+{name:"Arjun", blood:"O+", city:"Mandya", phone:"9876543272"},
+{name:"Madhu", blood:"O+", city:"Mysore", phone:"9876543273"},
+{name:"ShivMurthi", blood:"O+", city:"Tumkur", phone:"9876543274"},
+{name:"keerthan", blood:"O+", city:"Bangalore", phone:"9876543275"},
+{name:"Vikash", blood:"O+", city:"Mandya", phone:"9876543276"},
+
+{name:"Manoj Kumar", blood:"O-", city:"Mysore", phone:"9876543281"},
+{name:"Manu", blood:"O-", city:"Mandya", phone:"9876543282"},
+{name:"Kumar", blood:"O-", city:"Tumkur", phone:"9876543283"},
+{name:"Mahindra", blood:"O-", city:"Bangalore", phone:"9876543284"},
+{name:"Shubhash", blood:"O-", city:"Mandya", phone:"9876543285"},
+{name:"Darshan", blood:"O-", city:"Mysore", phone:"9876543286"},
+{name:"Ashish", blood:"O-", city:"Tumkur", phone:"9876543287"},
+{name:"Shashank", blood:"O-", city:"Bangalore", phone:"9876543288"},
+{name:"Yogeetha", blood:"O-", city:"Mandya", phone:"9876543289"},
+{name:"Inchara", blood:"O-", city:"Mysore", phone:"9876543290"},
+{name:"Keerthana", blood:"O-", city:"Tumkur", phone:"9876543291"}
+
+];
+let currentPage = 1;
+let perPage = 8;
+let editIndex = null;
+
+function openModal(index=null){
+
+document.getElementById("donorModal").style.display="flex";
+
+if(index!==null){
+
+editIndex=index;
+
+let d=donors[index];
+
+name.value=d.name;
+blood.value=d.blood;
+city.value=d.city;
+phone.value=d.phone;
+
+}
+
+}
+
+function saveDonor(){
+
+let donor={
+name:name.value,
+blood:blood.value,
+city:city.value,
+phone:phone.value
+};
+
+if(editIndex!==null){
+
+donors[editIndex]=donor;
+editIndex=null;
+
+}else{
+
+donors.push(donor);
+
+}
+
+localStorage.setItem("donors",JSON.stringify(donors));
+
+document.getElementById("donorModal").style.display="none";
+
+displayDonors();
+
+}
+
+function deleteDonor(index){
+
+if(confirm("Delete donor?")){
+
+donors.splice(index,1);
+
+localStorage.setItem("donors",JSON.stringify(donors));
+
+displayDonors();
+
+}
+
+}
+
+function displayDonors(){
+
+let search=document.getElementById("search").value.toLowerCase();
+
+let bloodFilter=document.getElementById("bloodFilter").value;
+
+let table=document.getElementById("donorTable");
+
+table.innerHTML="";
+
+let filtered=donors.filter(d=>{
+
+return d.name.toLowerCase().includes(search) &&
+(bloodFilter=="" || d.blood==bloodFilter);
+
+});
+
+let start=(currentPage-1)*perPage;
+let pageData=filtered.slice(start,start+perPage);
+
+pageData.forEach((d,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${d.name}</td>
+<td>${d.blood}</td>
+<td>${d.city}</td>
+<td>${d.phone}</td>
+<td>
+
+<button class="edit" onclick="openModal(${donors.indexOf(d)})">Edit</button>
+
+<button class="delete" onclick="deleteDonor(${donors.indexOf(d)})">Delete</button>
+
+<a href="tel:${d.phone}">
+<button class="call">Call</button>
+</a>
+
+<a target="_blank" href="https://wa.me/91${d.phone}">
+<button class="whatsapp">WhatsApp</button>
+</a>
+
+</td>
+</tr>
+`;
+
+});
+
+createPagination(filtered.length);
+
+}
+
+function createPagination(total){
+
+let pages=Math.ceil(total/perPage);
+
+let container=document.getElementById("pagination");
+
+container.innerHTML="";
+
+for(let i=1;i<=pages;i++){
+
+container.innerHTML+=`<button onclick="goPage(${i})">${i}</button>`;
+
+}
+
+}
+
+function goPage(p){
+
+currentPage=p;
+
+displayDonors();
+
+}
+
+function exportExcel(){
+
+let csv="Name,Blood,City,Phone\n";
+
+donors.forEach(d=>{
+
+csv+=`${d.name},${d.blood},${d.city},${d.phone}\n`;
+
+});
+
+let blob=new Blob([csv],{type:"text/csv"});
+
+let a=document.createElement("a");
+
+a.href=URL.createObjectURL(blob);
+
+a.download="donors.csv";
+
+a.click();
+
+}
+
+displayDonors();
+
+</script>
+
+</body>
+</html>

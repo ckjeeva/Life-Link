@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | About Us</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#ff4d4d;
+}
+
+/* DESKTOP MENU */
+
+.nav-menu{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+.nav-menu a{
+text-decoration:none;
+color:white;
+opacity:.85;
+font-weight:500;
+transition:.3s;
+}
+
+.nav-menu a:hover{
+color:#ff4d4d;
+}
+
+/* HAMBURGER */
+
+.hamburger{
+font-size:28px;
+cursor:pointer;
+display:none;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:3px 25px;
+background:linear-gradient(135deg,#ff4d4d,#c70000);
+border-radius:15px;
+margin:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hero h1{
+font-size:46px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+opacity:.9;
+}
+
+/* SECTION */
+
+section{
+padding:60px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+/* MISSION VISION */
+
+.mv-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:space-around;
+gap:40px;
+margin-top:40px;
+}
+
+.mv-box{
+flex:1 1 400px;
+background:#1e293b;
+padding:30px 25px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:.3s;
+}
+
+.mv-box:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 25px rgba(255,77,77,0.3);
+}
+
+.mv-box h2{
+color:#ff4d4d;
+margin-bottom:15px;
+}
+
+/* TEAM */
+
+.team-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:30px;
+}
+
+.team-card{
+background:#1e293b;
+width:220px;
+text-align:center;
+padding:25px 20px;
+border-radius:16px;
+box-shadow:0 8px 15px rgba(0,0,0,0.2);
+transition:.4s;
+}
+
+.team-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 25px rgba(255,77,77,0.4);
+}
+
+.team-card img{
+width:110px;
+height:110px;
+border-radius:50%;
+margin-bottom:15px;
+border:3px solid #ff4d4d;
+}
+
+/* STATS */
+
+.stats{
+display:flex;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.stat-box{
+background:#1e293b;
+padding:25px 35px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:.3s;
+}
+
+.stat-box:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 25px rgba(255,77,77,0.3);
+}
+
+.stat-box h3{
+font-size:28px;
+color:#ff4d4d;
+margin-bottom:10px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:#020617;
+margin-top:40px;
+font-size:14px;
+opacity:.8;
+}
+
+/* MOBILE SIDE MENU */
+
+.side-menu{
+position:fixed;
+top:0;
+right:-260px;
+width:250px;
+height:100%;
+background:white;
+box-shadow:-2px 0 10px rgba(0,0,0,0.2);
+transition:.3s;
+padding-top:20px;
+z-index:1000;
+}
+
+.side-menu.active{
+right:0;
+}
+
+.close-btn{
+font-size:24px;
+cursor:pointer;
+text-align:right;
+padding:10px 20px;
+display:block;
+color:black;
+}
+
+.side-menu a{
+display:block;
+padding:15px 25px;
+text-decoration:none;
+color:black;
+border-bottom:1px solid #eee;
+}
+
+.side-menu a:hover{
+background:#f2f2f2;
+}
+
+/* OVERLAY */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+display:none;
+z-index:999;
+}
+
+.overlay.active{
+display:block;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.nav-menu{
+display:none;
+}
+
+.hamburger{
+display:block;
+}
+
+.mv-container{
+flex-direction:column;
+}
+
+.stats{
+flex-direction:column;
+gap:25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">LifeLink</div>
+
+<ul class="nav-menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="blood-request.html">Blood Request</a></li>
+<li><a href="blood-camps.html">Blood Camps</a></li>
+<li><a href="login.html">Login</a></li>
+</ul>
+
+<span class="hamburger" onclick="openMenu()">☰</span>
+
+</nav>
+
+<!-- MOBILE MENU -->
+
+<div class="side-menu" id="menu">
+
+<span class="close-btn" onclick="closeMenu()">✖</span>
+
+<a href="index.html">Home</a>
+<a href="blood-request.html">Blood Request</a>
+<a href="blood-camps.html">Blood Camps</a>
+<a href="login.html">Login</a>
+
+</div>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+<h1>About LifeLink</h1>
+<p>Connecting blood donors and recipients seamlessly across the nation.</p>
+</section>
+
+<!-- MISSION & VISION -->
+
+<section>
+<div class="mv-container">
+
+<div class="mv-box">
+<h2>Our Mission</h2>
+<p>LifeLink aims to create a reliable network of blood donors and recipients, ensuring timely blood availability during emergencies.</p>
+</div>
+
+<div class="mv-box">
+<h2>Our Vision</h2>
+<p>We envision a world where no life is lost due to lack of blood availability.</p>
+</div>
+
+</div>
+</section>
+
+<!-- TEAM -->
+
+<section>
+
+<h2>Meet Our Team</h2>
+
+<div class="team-container">
+
+<div class="team-card">
+<img src="https://via.placeholder.com/110">
+<h3>Jeevan C N</h3>
+<p>Founder & CEO</p>
+</div>
+
+<div class="team-card">
+<img src="https://via.placeholder.com/110">
+<h3>BinduShree</h3>
+<p>Tech Lead</p>
+</div>
+
+<div class="team-card">
+<img src="https://via.placeholder.com/110">
+<h3>Deepika C S</h3>
+<p>Operations Manager</p>
+</div>
+
+<div class="team-card">
+<img src="https://via.placeholder.com/110">
+<h3>Jayasurya</h3>
+<p>Community Lead</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>1500+</h3>
+<p>Active Donors</p>
+</div>
+
+<div class="stat-box">
+<h3>120+</h3>
+<p>Hospitals Connected</p>
+</div>
+
+<div class="stat-box">
+<h3>5000+</h3>
+<p>Lives Saved</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 LifeLink. Smart Blood Donor Network.</p>
+</footer>
+
+<script>
+
+function openMenu(){
+document.getElementById("menu").classList.add("active")
+document.getElementById("overlay").classList.add("active")
+}
+
+function closeMenu(){
+document.getElementById("menu").classList.remove("active")
+document.getElementById("overlay").classList.remove("active")
+}
+
+</script>
+
+</body>
+</html>

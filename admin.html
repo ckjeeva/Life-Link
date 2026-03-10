@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+background:#f4f6fb;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+background:#111827;
+height:100vh;
+color:white;
+padding:30px 20px;
+position:fixed;
+}
+
+.sidebar h2{
+color:#ff4d4d;
+margin-bottom:40px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+margin:18px 0;
+cursor:pointer;
+}
+
+.sidebar li:hover{
+color:#ff4d4d;
+}
+
+/* MAIN */
+
+.main{
+margin-left:240px;
+padding:40px;
+width:100%;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+/* TABLE */
+
+table{
+
+width:100%;
+background:white;
+
+border-radius:10px;
+overflow:hidden;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+}
+
+th{
+
+background:#ff4d4d;
+color:white;
+
+padding:14px;
+text-align:left;
+
+}
+
+td{
+padding:14px;
+border-bottom:1px solid #eee;
+}
+
+/* STATUS BADGES */
+
+.pending{
+color:#f59e0b;
+font-weight:600;
+}
+
+.approved{
+color:#10b981;
+font-weight:600;
+}
+
+.rejected{
+color:#ef4444;
+font-weight:600;
+}
+
+/* BUTTONS */
+
+.btn{
+
+padding:6px 12px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:13px;
+
+}
+
+.approve{
+background:#10b981;
+color:white;
+}
+
+.reject{
+background:#ef4444;
+color:white;
+}
+
+.btn:hover{
+opacity:.85;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>LifeLink</h2>
+
+<ul>
+
+<li>📊 Dashboard</li>
+<li>🚨 Blood Requests</li>
+<li>🏥 Blood Camps</li>
+<li>👤 Admin Profile</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<h1>Blood Requests</h1>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Blood</th>
+<th>Units</th>
+<th>Hospital</th>
+<th>City</th>
+<th>Phone</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tbody id="table"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let requests=JSON.parse(localStorage.getItem("bloodRequests"))||[]
+
+let table=document.getElementById("table")
+
+function load(){
+
+table.innerHTML=""
+
+requests.forEach((r,i)=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${r.name}</td>
+<td>${r.blood}</td>
+<td>${r.units}</td>
+<td>${r.hospital}</td>
+<td>${r.city}</td>
+<td>${r.phone}</td>
+
+<td class="${r.status.toLowerCase()}">${r.status}</td>
+
+<td>
+
+<button class="btn approve" onclick="approve(${i})">Approve</button>
+
+<button class="btn reject" onclick="reject(${i})">Reject</button>
+
+</td>
+
+</tr>
+
+`
+
+})
+
+}
+
+function approve(i){
+
+requests[i].status="Approved"
+
+localStorage.setItem("bloodRequests",JSON.stringify(requests))
+
+load()
+
+}
+
+function reject(i){
+
+requests[i].status="Rejected"
+
+localStorage.setItem("bloodRequests",JSON.stringify(requests))
+
+load()
+
+}
+
+load()
+
+</script>
+
+</body>
+</html>

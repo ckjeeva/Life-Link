@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink | Blood Camps</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 70px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#ff4d4d;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+opacity:0.85;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff4d4d;
+}
+
+/* MOBILE MENU */
+
+.menu-toggle{
+display:none;
+font-size:26px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:3px 20px;
+background:linear-gradient(135deg,#ff4d4d,#c70000);
+margin:20px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.hero h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+.hero p{
+opacity:0.9;
+}
+
+/* CAMPS */
+
+.camps-container{
+max-width:1200px;
+margin:40px auto;
+display:flex;
+flex-wrap:wrap;
+gap:30px;
+justify-content:center;
+padding:0 20px;
+}
+
+/* CAMP CARD */
+
+.camp-card{
+background:#1e293b;
+padding:25px;
+border-radius:12px;
+width:280px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:0.4s;
+animation:fadeUp 0.7s ease;
+}
+
+.camp-card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 25px rgba(255,77,77,0.4);
+}
+
+.camp-card h3{
+color:#ff4d4d;
+margin-bottom:12px;
+}
+
+.camp-card p{
+font-size:14px;
+margin-bottom:6px;
+opacity:0.9;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:25px;
+margin-top:40px;
+background:#020617;
+font-size:14px;
+opacity:0.8;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav{
+padding:18px 25px;
+}
+
+nav ul{
+position:absolute;
+top:70px;
+right:0;
+background:#1e293b;
+width:200px;
+flex-direction:column;
+gap:20px;
+padding:20px;
+display:none;
+border-radius:10px 0 0 10px;
+}
+
+nav ul.show{
+display:flex;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">LifeLink</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<ul id="navMenu">
+<li><a href="index.html">Home</a></li>
+<li><a href="blood-request.html">Blood Request</a></li>
+<li><a href="blood-camps.html">Blood Camps</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="login.html">Login</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Upcoming Blood Camps</h1>
+
+<p>Join hands with LifeLink to save lives.</p>
+
+</section>
+
+<!-- CAMPS -->
+
+<section class="camps-container" id="campContainer"></section>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+document.getElementById("navMenu").classList.toggle("show");
+}
+
+/* LOAD CAMPS */
+
+function loadCamps(){
+
+let camps = JSON.parse(localStorage.getItem("lifelinkCamps")) || [];
+
+let container = document.getElementById("campContainer");
+
+container.innerHTML="";
+
+let today = new Date();
+today.setHours(0,0,0,0);
+
+camps = camps.filter(camp => {
+
+let campDate = new Date(camp.date);
+
+return campDate >= today;
+
+});
+
+localStorage.setItem("lifelinkCamps",JSON.stringify(camps));
+
+if(camps.length===0){
+
+container.innerHTML="<p style='font-size:18px'>No Upcoming Blood Camps</p>";
+
+return;
+
+}
+
+camps.forEach(camp=>{
+
+container.innerHTML+=`
+
+<div class="camp-card">
+
+<h3>${camp.name}</h3>
+
+<p><strong>Date:</strong> ${camp.date}</p>
+
+<p><strong>Time:</strong> ${camp.time}</p>
+
+<p><strong>Venue:</strong> ${camp.venue}</p>
+
+<p><strong>Organizer:</strong> ${camp.organizer}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+loadCamps();
+
+</script>
+
+<footer>
+
+© 2026 LifeLink Blood Donation Network
+
+</footer>
+
+</body>
+</html>

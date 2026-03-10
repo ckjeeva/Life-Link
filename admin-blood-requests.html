@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Blood Requests - LifeLink</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+header{
+background:#c0392b;
+color:white;
+padding:15px;
+font-size:22px;
+}
+
+.container{
+padding:20px;
+}
+
+.controls{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+input{
+padding:8px;
+width:250px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:left;
+}
+
+th{
+background:#f0f0f0;
+}
+
+.status{
+padding:5px 10px;
+border-radius:5px;
+font-size:12px;
+color:white;
+}
+
+.pending{background:orange;}
+.approved{background:green;}
+.rejected{background:red;}
+
+button{
+padding:6px 12px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+}
+
+.approve-btn{
+background:#27ae60;
+color:white;
+}
+
+.reject-btn{
+background:#e74c3c;
+color:white;
+}
+
+.pagination{
+margin-top:20px;
+text-align:center;
+}
+
+.pagination button{
+margin:3px;
+padding:6px 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+LifeLink Admin – Blood Requests
+</header>
+
+<div class="container">
+
+<div class="controls">
+<input type="text" id="searchInput" placeholder="Search by patient name">
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Patient Name</th>
+<th>Blood Group</th>
+<th>Units Needed</th>
+<th>Hospital</th>
+<th>Contact</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="requestTable"></tbody>
+
+</table>
+
+<div class="pagination" id="pagination"></div>
+
+</div>
+
+<script>
+
+let requests = JSON.parse(localStorage.getItem("bloodRequests")) || [];
+
+let rowsPerPage = 8;
+let currentPage = 1;
+
+function renderTable(){
+
+let table = document.getElementById("requestTable");
+table.innerHTML="";
+
+let search = document.getElementById("searchInput").value.toLowerCase();
+
+let filtered = requests.filter(r =>
+r.patient.toLowerCase().includes(search)
+);
+
+let start = (currentPage-1)*rowsPerPage;
+let paginated = filtered.slice(start,start+rowsPerPage);
+
+paginated.forEach((req,index)=>{
+
+let row = document.createElement("tr");
+
+row.innerHTML=`
+
+<td>${req.id}</td>
+<td>${req.patient}</td>
+<td>${req.blood}</td>
+<td>${req.units}</td>
+<td>${req.hospital}</td>
+<td>${req.contact}</td>
+
+<td>
+<span class="status ${req.status}">
+${req.status}
+</span>
+</td>
+
+<td>
+
+<button class="approve-btn" onclick="approve(${req.id})">
+Approve
+</button>
+
+<button class="reject-btn" onclick="reject(${req.id})">
+Reject
+</button>
+
+</td>
+
+`;
+
+table.appendChild(row);
+
+});
+
+renderPagination(filtered.length);
+
+}
+
+function approve(id){
+
+let req = requests.find(r=>r.id===id);
+req.status="approved";
+
+save();
+
+}
+
+function reject(id){
+
+let req = requests.find(r=>r.id===id);
+req.status="rejected";
+
+save();
+
+}
+
+function save(){
+
+localStorage.setItem("bloodRequests",JSON.stringify(requests));
+renderTable();
+
+}
+
+function renderPagination(total){
+
+let pages = Math.ceil(total/rowsPerPage);
+
+let container=document.getElementById("pagination");
+container.innerHTML="";
+
+for(let i=1;i<=pages;i++){
+
+let btn=document.createElement("button");
+btn.innerText=i;
+
+btn.onclick=()=>{
+currentPage=i;
+renderTable();
+}
+
+container.appendChild(btn);
+
+}
+
+}
+
+document.getElementById("searchInput").addEventListener("input",()=>{
+currentPage=1;
+renderTable();
+});
+
+renderTable();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink | Find Blood Donor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 70px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#ff4d4d;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+opacity:0.85;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff4d4d;
+}
+
+/* MOBILE MENU */
+
+.menu-toggle{
+display:none;
+font-size:26px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:60px 20px;
+background:linear-gradient(135deg,#ff4d4d,#c70000);
+margin:20px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.hero h1{
+font-size:44px;
+margin-bottom:10px;
+}
+
+.hero p{
+opacity:0.9;
+}
+
+/* FILTER */
+
+.blood-filter{
+text-align:center;
+padding:40px 20px;
+}
+
+.blood-buttons{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin-top:20px;
+}
+
+.blood-btn{
+padding:10px 18px;
+border:none;
+border-radius:25px;
+background:#1e293b;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.blood-btn:hover{
+background:#ff4d4d;
+}
+
+.blood-btn.active{
+background:#ff1a1a;
+}
+
+/* DONORS */
+
+.donor-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+padding:30px;
+}
+
+/* DONOR CARD */
+
+.donor-card{
+background:#1e293b;
+width:220px;
+padding:22px;
+border-radius:12px;
+text-align:center;
+display:none;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:0.4s;
+animation:fadeUp 0.6s ease;
+}
+
+.donor-card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 25px rgba(255,77,77,0.4);
+}
+
+.blood{
+font-size:30px;
+font-weight:700;
+color:#ff4d4d;
+margin-bottom:6px;
+}
+
+.donor-card p{
+margin-bottom:14px;
+}
+
+/* BUTTONS */
+
+.button-group{
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+.call{
+background:#16a34a;
+border:none;
+color:white;
+padding:7px 14px;
+border-radius:20px;
+cursor:pointer;
+font-size:13px;
+}
+
+.call:hover{
+background:#15803d;
+}
+
+.whatsapp{
+background:transparent;
+border:1px solid #25D366;
+color:#25D366;
+padding:7px 14px;
+border-radius:20px;
+cursor:pointer;
+font-size:13px;
+}
+
+.whatsapp:hover{
+background:#25D366;
+color:white;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:#020617;
+margin-top:40px;
+}
+
+/* EMERGENCY BUTTON */
+
+.emergency-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#ff1a1a;
+padding:14px 18px;
+border-radius:40px;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav{
+padding:18px 25px;
+}
+
+nav ul{
+position:absolute;
+top:70px;
+right:0;
+background:#1e293b;
+width:200px;
+flex-direction:column;
+gap:20px;
+padding:20px;
+display:none;
+border-radius:10px 0 0 10px;
+}
+
+nav ul.show{
+display:flex;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.hero h1{
+font-size:34px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">LifeLink</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<ul id="navMenu">
+<li><a href="index.html">Home</a></li>
+<li><a href="blood-request.html">Blood Request</a></li>
+<li><a href="blood-camps.html">Blood Camps</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="login.html">Login</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Find Blood Donors Instantly</h1>
+<p>Select blood group to view available donors</p>
+
+</section>
+
+<!-- FILTER -->
+
+<section class="blood-filter">
+
+<h2>Select Blood Group</h2>
+
+<div class="blood-buttons">
+
+<button class="blood-btn" onclick="filterBlood('A+',this)">A+</button>
+<button class="blood-btn" onclick="filterBlood('A-',this)">A-</button>
+<button class="blood-btn" onclick="filterBlood('B+',this)">B+</button>
+<button class="blood-btn" onclick="filterBlood('B-',this)">B-</button>
+<button class="blood-btn" onclick="filterBlood('AB+',this)">AB+</button>
+<button class="blood-btn" onclick="filterBlood('AB-',this)">AB-</button>
+<button class="blood-btn" onclick="filterBlood('O+',this)">O+</button>
+<button class="blood-btn" onclick="filterBlood('O-',this)">O-</button>
+
+</div>
+
+</section>
+
+<div class="donor-container" id="donorContainer"></div>
+
+<footer>
+
+<h3>LifeLink</h3>
+<p>Smart Blood Donor Network</p>
+<p>© 2026 LifeLink</p>
+
+</footer>
+
+<div class="emergency-btn">🚨 Emergency</div>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+document.getElementById("navMenu").classList.toggle("show");
+}
+
+/* DONOR DATABASE */
+
+const donors=[
+{name:"Rahul Sharma",blood:"A+",phone:"9876543211"},
+{name:"ShivKumar",blood:"A+",phone:"9876543212"},
+{name:"Pandya",blood:"A+",phone:"9876543213"},
+{name:"Ankit Verma",blood:"A+",phone:"9876543214"},
+{name:"Sumanth",blood:"A+",phone:"9876543215"},
+{name:"Jeevan C N",blood:"B+",phone:"9591638515"}
+];
+
+const container=document.getElementById("donorContainer");
+
+/* CREATE CARDS */
+
+donors.forEach(donor=>{
+
+const card=document.createElement("div");
+
+card.className="donor-card";
+
+card.setAttribute("data-blood",donor.blood);
+
+card.innerHTML=`
+
+<div class="blood">${donor.blood}</div>
+
+<p>${donor.name}</p>
+
+<div class="button-group">
+
+<a href="tel:${donor.phone}">
+<button class="call">📞 Call</button>
+</a>
+
+<a href="https://wa.me/91${donor.phone}">
+<button class="whatsapp">💬 WhatsApp</button>
+</a>
+
+</div>
+
+`;
+
+container.appendChild(card);
+
+});
+
+/* FILTER */
+
+function filterBlood(group,btn){
+
+let donors=document.querySelectorAll(".donor-card");
+
+document.querySelectorAll(".blood-btn").forEach(b=>{
+b.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+donors.forEach(card=>{
+
+let blood=card.getAttribute("data-blood");
+
+if(blood===group){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

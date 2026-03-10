@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Blood Camps | LifeLink</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:#020617;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:#ff4d4d;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:900px;
+margin:60px auto;
+background:#1e293b;
+padding:40px;
+border-radius:12px;
+}
+
+/* FORM */
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:none;
+border-radius:6px;
+background:#0f172a;
+color:white;
+}
+
+button{
+background:#ff4d4d;
+border:none;
+padding:12px 20px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e63946;
+}
+
+/* CAMP CARD */
+
+.camp-list{
+margin-top:40px;
+}
+
+.camp-card{
+background:#0f172a;
+padding:20px;
+border-radius:10px;
+margin-bottom:15px;
+border-left:4px solid #ff4d4d;
+}
+
+.delete{
+background:#e74c3c;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">LifeLink Admin</div>
+<a href="admin.html">⬅ Dashboard</a>
+</nav>
+
+<div class="container">
+
+<h2>Create Blood Camp</h2>
+
+<input type="text" id="name" placeholder="Camp Name">
+
+<input type="date" id="date">
+
+<input type="text" id="time" placeholder="Time (10AM - 4PM)">
+
+<input type="text" id="venue" placeholder="Venue">
+
+<input type="text" id="organizer" placeholder="Organizer">
+
+<button onclick="addCamp()">Add Camp</button>
+
+<div class="camp-list" id="campList"></div>
+
+</div>
+
+<script>
+
+function loadCamps(){
+
+let camps = JSON.parse(localStorage.getItem("lifelinkCamps")) || [];
+
+let list = document.getElementById("campList");
+
+list.innerHTML="";
+
+camps.forEach((camp,index)=>{
+
+list.innerHTML += `
+<div class="camp-card">
+<h3>${camp.name}</h3>
+<p>Date: ${camp.date}</p>
+<p>Time: ${camp.time}</p>
+<p>Venue: ${camp.venue}</p>
+<p>Organizer: ${camp.organizer}</p>
+
+<button class="delete" onclick="deleteCamp(${index})">Delete</button>
+</div>
+`;
+
+});
+
+}
+
+function addCamp(){
+
+let camp = {
+
+name:document.getElementById("name").value,
+date:document.getElementById("date").value,
+time:document.getElementById("time").value,
+venue:document.getElementById("venue").value,
+organizer:document.getElementById("organizer").value
+
+};
+
+let camps = JSON.parse(localStorage.getItem("lifelinkCamps")) || [];
+
+camps.push(camp);
+
+localStorage.setItem("lifelinkCamps",JSON.stringify(camps));
+
+alert("Camp Added Successfully");
+
+loadCamps();
+
+}
+
+function deleteCamp(index){
+
+let camps = JSON.parse(localStorage.getItem("lifelinkCamps"));
+
+camps.splice(index,1);
+
+localStorage.setItem("lifelinkCamps",JSON.stringify(camps));
+
+loadCamps();
+
+}
+
+loadCamps();
+
+</script>
+
+</body>
+</html>
